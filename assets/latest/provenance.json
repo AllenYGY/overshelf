@@ -1,0 +1,478 @@
+{
+  "app": "OverShelf",
+  "version": "1.12.0",
+  "build": "33",
+  "recordedAtUTC": "2026-11-04T08:49:37.337544+00:00",
+  "sourceState": "Current native working tree, including existing uncommitted changes; all SwiftUI view sources compiled unchanged.",
+  "baselineGitCommit": "5709052a714ffc7d02b48c0c1189344886cf0ee1",
+  "captureHarness": {
+    "directory": ".qa/native-capture",
+    "entrypoint": "Capture.swift",
+    "command": "bash .qa/native-capture/capture.sh",
+    "method": "NSHostingView in active borderless AppKit windows; bitmapImageRepForCachingDisplay and cacheDisplay; transparent rounded corners; dark Aqua.",
+    "productionEntrypointExcluded": true,
+    "files": [
+      {
+        "path": ".qa/native-capture/Capture.swift",
+        "sha256": "dec494c8617e819c5088cf6acac288c09eeac97a75d173d9578d5713bed93ea7"
+      },
+      {
+        "path": ".qa/native-capture/capture.sh",
+        "sha256": "1b2c86ee18c9d29630e106131c0e6d2b8285f142f05567969beae8e39260247d"
+      },
+      {
+        "path": ".qa/native-capture/convert.py",
+        "sha256": "0ed36698167f9eefa51eb6b3c9476f87eae6ca18e3ecb264d4b9bc71ecfaa91e"
+      },
+      {
+        "path": ".qa/native-capture/prepare-weather.py",
+        "sha256": "140c8239f88e1feb8d45e5ebf30764040e089a4d9421514641bc35dd89b7b17e"
+      },
+      {
+        "path": ".qa/native-capture/record-sources.py",
+        "sha256": "097d5d70c26608e93a4db65b9802b4f36e6fe8e6bf5883ee170e2c2840a0f9fc"
+      },
+      {
+        "path": ".qa/native-capture/verify-assets.py",
+        "sha256": "13f2837ccf08fcd7041e2d6e08ce0ee5a25f57ee69fdb102b306a415155fda00"
+      },
+      {
+        "path": ".qa/native-capture/README.md",
+        "sha256": "0fc2a23ec60e32e947ee62ec4f3ebe800fde644db4308174a76b617d8f503f6e"
+      }
+    ]
+  },
+  "compiler": {
+    "sdk": "xcrun --sdk macosx --show-sdk-path",
+    "target": "arm64-apple-macosx14.0",
+    "swiftVersion": "5",
+    "flags": [
+      "-I /private/tmp/swift-patched",
+      "-L /private/tmp/swift-patched",
+      "-Xcc -fmodules-cache-path=/private/tmp/clang-module-cache",
+      "-parse-as-library",
+      "-Onone"
+    ],
+    "frameworks": [
+      "Cocoa",
+      "SwiftUI",
+      "Carbon",
+      "ServiceManagement",
+      "StoreKit",
+      "WeatherKit",
+      "MapKit",
+      "WebKit",
+      "AVFoundation"
+    ]
+  },
+  "sampleContent": {
+    "caption": "Native OverShelf 1.12.0 UI with sample content.",
+    "allContentsSynthetic": true,
+    "storage": ".qa/native-capture/data via PersistenceManager(baseURL:)",
+    "focus": {
+      "plannedSeconds": 1500,
+      "remainingSeconds": 1122,
+      "display": "18:42",
+      "runsTimer": false,
+      "sampleHistoryWeeks": 12
+    },
+    "music": {
+      "title": "Quiet Morning",
+      "artist": "OverShelf Demo",
+      "lyrics": "Original sample LRC text, not a real recording",
+      "adapter": "Local MediaScripting mock"
+    },
+    "weather": {
+      "city": "Demo City",
+      "temperatureCelsius": 22,
+      "condition": "Partly cloudy",
+      "liveData": false,
+      "adapter": "Original WeatherService copied verbatim into capture scope, with an appended convenience initializer injecting WeatherCity and WeatherSnapshot. No native view changes, no service visibility, no refresh or network calls."
+    },
+    "finderRecents": "Production MacOSRecentFoldersProvider excluded; empty capture-only adapter prevents personal folder access.",
+    "clipboard": "Named private pasteboard; ClipboardMonitor.start never called; all entries loaded from seeded sample storage.",
+    "notificationsAndAudio": "No-op notification backend and silent cue player"
+  },
+  "assets": [
+    {
+      "file": "overview.webp",
+      "component": "MainContentView",
+      "width": 1700,
+      "height": 690,
+      "bytes": 77384,
+      "sha256": "914d3e3e5bd073ab49d53d8eb3dccaab809f115388307e7372f749af0717eae1",
+      "transparentCorners": true
+    },
+    {
+      "file": "focus.webp",
+      "component": "FocusPanelView",
+      "width": 360,
+      "height": 590,
+      "bytes": 18324,
+      "sha256": "6cae977578c9d2557a12a95d2baa71f87cb9f47e3fedbb773a1045dc57985e6b",
+      "transparentCorners": true
+    },
+    {
+      "file": "compact.webp",
+      "component": "CompactShelfView",
+      "width": 700,
+      "height": 128,
+      "bytes": 9348,
+      "sha256": "19fbf7cb1b070f9af7830ba79878f442de688cc5473319aa22226e333388ad8c",
+      "transparentCorners": true
+    },
+    {
+      "file": "status.webp",
+      "component": "ShelfStatusView(compact: false)",
+      "width": 1280,
+      "height": 76,
+      "bytes": 9308,
+      "sha256": "b0635ed953a1131fec7ed9c202f211d140454e95f619b078b2bdcef167de989a",
+      "transparentCorners": true
+    },
+    {
+      "file": "dock.webp",
+      "component": "EdgeDockView(.tray)",
+      "width": 64,
+      "height": 248,
+      "bytes": 2748,
+      "sha256": "e35c7db17d03fc94ac6e8f216a3ed8e8d6b20d1fb629519f6dbe51af7d8c8020",
+      "transparentCorners": true
+    },
+    {
+      "file": "dock-detail.webp",
+      "component": "EdgeDockView(.detail(.files))",
+      "width": 304,
+      "height": 404,
+      "bytes": 14276,
+      "sha256": "cd94d9e275f6d0c32915371a2f3ca58e1890bbb27228b2531511539219003f92",
+      "transparentCorners": true
+    },
+    {
+      "file": "settings.webp",
+      "component": "SettingsView(initialTab: .focus)",
+      "width": 960,
+      "height": 760,
+      "bytes": 34196,
+      "sha256": "dbd819b3a2a3de8d5965322484e5e67ce53045ebb7609670395b2dbe2b84669c",
+      "transparentCorners": true
+    },
+    {
+      "file": "settings-general.webp",
+      "component": "SettingsView(initialTab: .general)",
+      "width": 960,
+      "height": 680,
+      "bytes": 22198,
+      "sha256": "7c3cc742b04f74103d7b3a41b1e5e881bd1f3d5b3063b504852d6c0714d252ff",
+      "transparentCorners": true
+    },
+    {
+      "file": "clipboard.webp",
+      "component": "ClipboardPanelView",
+      "width": 360,
+      "height": 520,
+      "bytes": 15756,
+      "sha256": "b5b3270551a21bdf5636c3dc9543ae98812e19510be72671b31ecfe96f0030cc",
+      "transparentCorners": true
+    },
+    {
+      "file": "files.webp",
+      "component": "FilesPanelView",
+      "width": 380,
+      "height": 520,
+      "bytes": 11974,
+      "sha256": "338b5833e17f6d0ab77d91b60459b4f89cad884538b29cd278e2900d4a9fdc5a",
+      "transparentCorners": true
+    },
+    {
+      "file": "notes.webp",
+      "component": "NotesPanelView",
+      "width": 420,
+      "height": 560,
+      "bytes": 13728,
+      "sha256": "a39d470551b2d903844379a1223cd5d6498d2efcd6cf024939b566d1686d70d1",
+      "transparentCorners": true
+    },
+    {
+      "file": "todo.webp",
+      "component": "TodoPanelView",
+      "width": 380,
+      "height": 540,
+      "bytes": 15424,
+      "sha256": "028936624c104ad45b476715b0ba3f0a9623eb061a1f55aefc161d70867f9cfa",
+      "transparentCorners": true
+    }
+  ],
+  "nativeSources": [
+    {
+      "path": "OverShelf/Models/AppLanguage.swift",
+      "sha256": "819f4437ee755e881913aef8cde91bdbf2222ded3059dd6156968c612dcffbf8"
+    },
+    {
+      "path": "OverShelf/Models/AppSettings.swift",
+      "sha256": "4dd761ffb62b6531823b6673a6a115ac587ec0f350d8bd30d462b51404bfb63f"
+    },
+    {
+      "path": "OverShelf/Models/ClipboardItem.swift",
+      "sha256": "598b4438394601acfc8cb6420813fa93124958b2d61efd67512e08e05d56fa24"
+    },
+    {
+      "path": "OverShelf/Models/EdgeDockGeometry.swift",
+      "sha256": "14c97c70a235f229eb6240c9d4b0f679420d2daef30246f94964dd1abb85d4e3"
+    },
+    {
+      "path": "OverShelf/Models/FileAvailability.swift",
+      "sha256": "87f47fc635d0b703b60e8ce61adfc5605ceeda1eaff50462fa4b88ca081acc36"
+    },
+    {
+      "path": "OverShelf/Models/FileGridLayout.swift",
+      "sha256": "7f34f3714a2bdb1fd8b7bb3d9c6c664b86e372e721aec6f2ca1e11710205c55c"
+    },
+    {
+      "path": "OverShelf/Models/FolderShortcut.swift",
+      "sha256": "1cc0b3b4da79e1ddb815c6adf8bf6191d317051e61017dba9c0220d4df74fcdf"
+    },
+    {
+      "path": "OverShelf/Models/MonthCalendar.swift",
+      "sha256": "c0f15b923fee580bfa66c889b34a5ac8c9f8e09f2bcc4763a1ffe4e6be7bc276"
+    },
+    {
+      "path": "OverShelf/Models/Note.swift",
+      "sha256": "7be32e3433c99a260e11ca15aa7383968115c984918e4620edc1096095d2baff"
+    },
+    {
+      "path": "OverShelf/Models/NoteChecklist.swift",
+      "sha256": "9a44e6be2c50c2dd25d50723fbfc83492b0dac5d5516a2e9286db651cb9bae86"
+    },
+    {
+      "path": "OverShelf/Models/PanelLayout.swift",
+      "sha256": "aad53d7f788c0755eb7ad09204f3b86d66b2b5c182dfbc67f168bcd6c4d70e1a"
+    },
+    {
+      "path": "OverShelf/Models/ProGate.swift",
+      "sha256": "220e0bade6fe7ca481ae2e0edd10d1fbffa11b9fd063f10045f06b660d341b0d"
+    },
+    {
+      "path": "OverShelf/Models/ReadmeDemo.swift",
+      "sha256": "5533663f3aba15c861a7e65a154160b8dd621051a43c2094d1bd5ca31e7861f0"
+    },
+    {
+      "path": "OverShelf/Models/StagedFile.swift",
+      "sha256": "acbd48d562416a9a71845d0ada474bfa3b0ad94c045a143551bb4070b912feb2"
+    },
+    {
+      "path": "OverShelf/Models/TodoItem.swift",
+      "sha256": "f8211eaed19e9855a3d647784e9a6224e8c273f9871ec5968d3b3aee9e141dd5"
+    },
+    {
+      "path": "OverShelf/Models/WindowLevelPolicy.swift",
+      "sha256": "1029e6e4e907b98eb7bae4b1105618c12018b0677a7bffdd53bc0d841db2323d"
+    },
+    {
+      "path": "OverShelf/Services/AppStoreReceiptCheck.swift",
+      "sha256": "214c0886b6a63b00980c209d1c1301f81e925e7f84b5b0543260677e04b926c8"
+    },
+    {
+      "path": "OverShelf/Services/ArtworkStore.swift",
+      "sha256": "0f609fa21a7858c53cde40335fda67e81908ee5eccedbf43a062999100fb2747"
+    },
+    {
+      "path": "OverShelf/Services/ClipboardAssetStore.swift",
+      "sha256": "a41936c0bee2679455b82c72e687f0a31753711ee4ccaf49adb317014ede7b39"
+    },
+    {
+      "path": "OverShelf/Services/ClipboardMonitor.swift",
+      "sha256": "f5c797f9540191011c7cd1d4e65d9ae264aaa1bd0ff898302e7868e7bb7f1a99"
+    },
+    {
+      "path": "OverShelf/Services/ClipboardSourceResolver.swift",
+      "sha256": "6d73aa9f95cf5360192983902c5c6be6268666ea3834cebc29ed753a25546a33"
+    },
+    {
+      "path": "OverShelf/Services/FileDropReceiver.swift",
+      "sha256": "244d0f9d392f2ec11fdfb6f93c23857497e946249f98ccec0ec87d3a72df255e"
+    },
+    {
+      "path": "OverShelf/Services/FileStagingManager.swift",
+      "sha256": "3ace8c7361e9a1f385c86b9151bf755549bb19fb306125e2ce1f8867595fdf72"
+    },
+    {
+      "path": "OverShelf/Services/FocusCompletionController.swift",
+      "sha256": "88e25076863938a6914921b9f5ac3a2fb6583d5df49b8de0dbb4080064d28adb"
+    },
+    {
+      "path": "OverShelf/Services/FocusTimerService.swift",
+      "sha256": "32cc7e95c7f5e47592f01f529a8b50f9f8ec9f48c1c5480b64bfb12fb88f5a41"
+    },
+    {
+      "path": "OverShelf/Services/FolderShortcutsManager.swift",
+      "sha256": "eb4037cba4a1e76379d731b7f9f0cf0b204ffe72b0b7850cc61be6f94401c027"
+    },
+    {
+      "path": "OverShelf/Services/IconCache.swift",
+      "sha256": "9c3c51216f739e5d234154a7bd5af6f266970cf4df63e69f2585aca28c2f4734"
+    },
+    {
+      "path": "OverShelf/Services/LaunchAtLoginManager.swift",
+      "sha256": "a20f87e3a3490d8fbad9f773f99e27d9e85e3d73a36f38442a52824a0039583a"
+    },
+    {
+      "path": "OverShelf/Services/LyricsService.swift",
+      "sha256": "b8b5d5cdabc2b6310764ea67e188f1b084464673a7977f732eb00f711a54d6dd"
+    },
+    {
+      "path": "OverShelf/Services/MediaService.swift",
+      "sha256": "0f4113cd01008d20324ed588f24b5ea4b590693cd3d305f4255e689f949a30b9"
+    },
+    {
+      "path": "OverShelf/Services/NotesManager.swift",
+      "sha256": "615d038dc0e0ca2873c603a1edd2a4d638b7c3ff16314327d243da7a78ea5d45"
+    },
+    {
+      "path": "OverShelf/Services/PersistenceManager.swift",
+      "sha256": "e68a32aa38db5e7a456cea5bc4a72687f3470553a2e177e7652863c8ba0dbe50"
+    },
+    {
+      "path": "OverShelf/Services/PersistenceWriter.swift",
+      "sha256": "5cd6b86d108474f838f6f446a3109f23c8427ab6fbe471e0943b0e8a84885ca0"
+    },
+    {
+      "path": "OverShelf/Services/ProManager.swift",
+      "sha256": "05f6e59778a504756514443ec97b888d1e85e038cfa5e06d8c600b4f717b1291"
+    },
+    {
+      "path": "OverShelf/Services/SecurityScopedBookmarks.swift",
+      "sha256": "10b2e901ef0a8d0bf65fa7dd5eb886b6f924736c5a25bcf177dffdbe1384f406"
+    },
+    {
+      "path": "OverShelf/Services/TodoManager.swift",
+      "sha256": "07fa31ca5b13e2214f3244cbe0162075e953c3d8281da748989b4d602ea5ef22"
+    },
+    {
+      "path": "OverShelf/Services/WeatherService.swift",
+      "sha256": "e0821b76587c18c255da6cb545c7e2f9e3fe7f6962b891acb0bf1f5c816c7763"
+    },
+    {
+      "path": "OverShelf/Views/ClipboardPanelView.swift",
+      "sha256": "3fcd5299ddf804eb8b07b1f9dd6519cd1f721f9942fb48dca76bb90cd96c2372"
+    },
+    {
+      "path": "OverShelf/Views/CompactShelfView.swift",
+      "sha256": "edf3561f91ab1eb8717abd5365c55c4b4294544ba258ed8a060cb79ec93190f6"
+    },
+    {
+      "path": "OverShelf/Views/EdgeDockView.swift",
+      "sha256": "87efcdba24f8c839b1b58e25f00dbdd536b9cc898f2acdb1f546c3e0cf6210df"
+    },
+    {
+      "path": "OverShelf/Views/FilesPanelView.swift",
+      "sha256": "9d67aa67dfb56fe674b32e75ad9b725b2d780117d570643f4a1f62a59b200abb"
+    },
+    {
+      "path": "OverShelf/Views/FocusPanelView.swift",
+      "sha256": "4ff03c8c72e49fd945387f3bd1212a7b07f33b974d9c0156d1123e19e14c0539"
+    },
+    {
+      "path": "OverShelf/Views/MainContentView.swift",
+      "sha256": "52cd36df2702e335859c6144585f4257e7cb5b2dc11b3cb3cd814ff65c723788"
+    },
+    {
+      "path": "OverShelf/Views/NoteStyleEditor.swift",
+      "sha256": "ae15850ab2476965b95e8db3227efca66bf59dec2366d0edc86899829ccaef24"
+    },
+    {
+      "path": "OverShelf/Views/NotesPanelView.swift",
+      "sha256": "ffa5b7ceb25c9dd467fdd83ed9bcd2902fa0563ab1d3f604bd34393b37c03e9a"
+    },
+    {
+      "path": "OverShelf/Views/SettingsView.swift",
+      "sha256": "f4af75c69d7217c569a1ee3a8f327f12d7c62dd56773d73b9070288b7bd769b0"
+    },
+    {
+      "path": "OverShelf/Views/Shared/DueDateCalendarView.swift",
+      "sha256": "9c896d21c678b56a84a4a563f8b2606bad96c17eee0a5b581a2947967e2effaf"
+    },
+    {
+      "path": "OverShelf/Views/Shared/MarkdownPreviewView.swift",
+      "sha256": "22d7ed8ab578e60bc617ff921994a3e9711c097c41fc8035700b8a57c3e981df"
+    },
+    {
+      "path": "OverShelf/Views/Shared/ProUpgradeView.swift",
+      "sha256": "558eb545cfbc83b7548e86c60aac34635506f3ef85b307081f5508a0247e3f63"
+    },
+    {
+      "path": "OverShelf/Views/Shared/SearchField.swift",
+      "sha256": "a3d95681893030112847a9212b550462a7cd6e925d86820fa34c0c62ee8c14a2"
+    },
+    {
+      "path": "OverShelf/Views/Shared/Theme.swift",
+      "sha256": "486a22c07de10c0ba5510e48a64e15a7bdd87badf02540d9f7fcebac03945dba"
+    },
+    {
+      "path": "OverShelf/Views/Shared/UndoBanner.swift",
+      "sha256": "bf8ca212ad01e50022eda97ae7e7ca0522c4c04390f953d55c9c9219ecc43ca9"
+    },
+    {
+      "path": "OverShelf/Views/ShelfStatusView.swift",
+      "sha256": "335d8e3adc35f0cc2ab809a88153cc62c92eb69fb19b5c2fbd18695234f8bcc9"
+    },
+    {
+      "path": "OverShelf/Views/TodoPanelView.swift",
+      "sha256": "d963efe8e491b7340a381f296b918cbb85e3218127afd4c77c386df7ffe37594"
+    },
+    {
+      "path": "OverShelf/Window/CompactHoverState.swift",
+      "sha256": "ddaf5e9186aea18192ee2e2e594737f507674a04fbff23da5eb9f4aa049aa648"
+    },
+    {
+      "path": "OverShelf/Window/DropDownPanel.swift",
+      "sha256": "fa31bd16da2e228272c1784e4033a7dabbacf2a23939ad11ac3010432b5641ba"
+    },
+    {
+      "path": "OverShelf/Window/EdgeDockController.swift",
+      "sha256": "4b7376b75d4bbb54661b2098bd413564dd6db34feb02bea04efbe53dda29f56c"
+    },
+    {
+      "path": "OverShelf/Window/GlobalHotkeyManager.swift",
+      "sha256": "358f57cad016e32ecb153f548b5023f2485dc50c2eab44e9af83aa32b1b124e7"
+    },
+    {
+      "path": "OverShelf/Window/PanelFrame.swift",
+      "sha256": "0a96bc3e213152742167cf3a6c1abf1129f3bb978809a8d632300f36ad69a2cb"
+    },
+    {
+      "path": "OverShelf/Window/PanelRevealAnimation.swift",
+      "sha256": "48334d6aeb10d686f258a4e7b36f900f8264e68e7e15446a2a9cdc6320ff31f8"
+    },
+    {
+      "path": "OverShelf/Window/PanelRevealView.swift",
+      "sha256": "aafb03fa0e0e340c0dd5d6910d8818ffd38c7f1e606ca156b30b31bfc633e0b8"
+    },
+    {
+      "path": "OverShelf/Window/SettingsWindowController.swift",
+      "sha256": "245df9e4ae90b5457cc0f1b777d7f2dc2d3bf93515aad16712e5b7e7aa77580e"
+    },
+    {
+      "path": "OverShelf/Window/TopEdgeTracker.swift",
+      "sha256": "88a2940338690248242239f662ba6e28163db4bf6bb09927b7acbf0ecf02166a"
+    },
+    {
+      "path": "OverShelf/Window/WindowManager.swift",
+      "sha256": "b6a94e4568c07133c7995ef41867988e7b7988b6b1ca78d51f57f014aeb5f126"
+    }
+  ],
+  "validation": {
+    "allImagesDecode": true,
+    "nativeSourcesUnchangedSinceBuild": true,
+    "buildErrors": 0,
+    "runtimeErrors": 0,
+    "visuallyInspected": true
+  },
+  "caveats": [
+    "Compact is 700x128 pixels; current native minimum height is 128 points, and production window helper normally caps width at 640 points.",
+    "Overview and Focus are taller to preserve the complete native timer and heatmap.",
+    "Settings captures are content-only for placement in a website window shell; Focus settings naturally scroll below the visible viewport.",
+    "Status date/time comes from native TimelineView at capture time; Focus clock and history are deterministic sample state.",
+    "No production app, app settings, release, or website deployment was changed."
+  ]
+}
